@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsor card</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312302b'/%3E%3Cpath d='M6 11h8v10H6z' fill='%23f5b301'/%3E%3Cpath d='M18 12h7v8h-7z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="embed">
+<aside id="card" aria-live="polite">Loading…</aside>
+<script type="module">
+import { monthsOpen, monthsSponsored } from "./ledger.js";
+import { loadState } from "./store.js";
+import { esc, load, plural, rm, strip } from "./pets.js";
+const el = document.querySelector("#card");
+try {
+  const { pets } = await load(), id = new URLSearchParams(location.search).get("pet"), p = pets.find((x) => x.id === id);
+  const draw = () => {
+    const s = loadState(), next = pets.find((x) => monthsOpen(s, x) > 0);
+    if (!p) { el.innerHTML = `<h2>This pet is no longer listed</h2><a class="btn" target="_blank" rel="noopener" href="index.html">See who is waiting</a>`; return; }
+    const open = monthsOpen(s, p), to = open ? p : next;
+    el.innerHTML = `<h2>${open ? `Not ready to adopt? Sponsor ${esc(p.name)}'s wait.` : s.adopted[p.id] ? `${esc(p.name)} has gone home.` : `${esc(p.name)}'s wait is fully sponsored.`}</h2>${s.adopted[p.id] ? "" : strip(s, p)}
+      <p>${open ? `${rm(p.monthPrice)} covers one month of food and shelter. ${monthsSponsored(s, p)} of ${plural(p.months, "month")} sponsored.` : to ? `${esc(to.name)} still needs sponsors.` : "Every pet is covered today."}</p>
+      <a class="btn" target="_blank" rel="noopener" href="index.html#/pet/${esc(to?.id || p.id)}">${open ? `Sponsor a month, ${rm(p.monthPrice)}` : to ? `Sponsor ${esc(to.name)}` : "See all pets"}</a><small>Unused months move to the next longest wait.</small>`;
+  };
+  draw(); addEventListener("storage", draw);
+} catch (e) { console.error(e); el.textContent = "The sponsor card did not load."; }
+</script>
+</body>
+</html>

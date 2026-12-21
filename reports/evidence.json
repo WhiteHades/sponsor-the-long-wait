@@ -1,0 +1,109 @@
+{
+ "top10pct_share_waited_100plus": {
+  "model": [
+   0.616,
+   0.576,
+   0.652
+  ],
+  "random": [
+   0.265,
+   0.235,
+   0.299
+  ],
+  "oldest_animal_first": [
+   0.368,
+   0.337,
+   0.401
+  ],
+  "fewest_photos_first": [
+   0.395,
+   0.35,
+   0.435
+  ],
+  "health_problem_first": [
+   0.308,
+   0.276,
+   0.344
+  ]
+ },
+ "goal_total_abs_pct_error_by_rescuer_size": {
+  "5-19": {
+   "rescuers": 422,
+   "model_median": 0.483,
+   "same_goal_for_all_median": 0.593
+  },
+  "20-49": {
+   "rescuers": 65,
+   "model_median": 0.341,
+   "same_goal_for_all_median": 0.532
+  },
+  "50+": {
+   "rescuers": 20,
+   "model_median": 0.363,
+   "same_goal_for_all_median": 0.438
+  }
+ },
+ "all_listings_total_pred_over_actual": [
+  1.0,
+  0.969,
+  1.032
+ ],
+ "tips_days_difference": {
+  "photos_5plus": {
+   "adjusted": [
+    -5.9,
+    -8.8,
+    -2.9
+   ],
+   "within_rescuer": [
+    3.0,
+    -0.1,
+    6.3
+   ],
+   "raw": -8.8,
+   "share_with": 0.311
+  },
+  "video": {
+   "adjusted": [
+    -2.3,
+    -7.2,
+    2.6
+   ],
+   "within_rescuer": [
+    2.6,
+    -3.3,
+    7.9
+   ],
+   "raw": -6.8,
+   "share_with": 0.038
+  },
+  "description_60plus_words": {
+   "adjusted": [
+    -4.9,
+    -7.8,
+    -2.1
+   ],
+   "within_rescuer": [
+    0.5,
+    -2.6,
+    3.5
+   ],
+   "raw": -3.6,
+   "share_with": 0.375
+  },
+  "free": {
+   "adjusted": [
+    -7.3,
+    -11.9,
+    -3.4
+   ],
+   "within_rescuer": [
+    -6.7,
+    -11.9,
+    -1.6
+   ],
+   "raw": -3.9,
+   "share_with": 0.845
+  }
+ }
+}
